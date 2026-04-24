@@ -1,0 +1,136 @@
+<section class="admin-module">
+  <div class="module-header">
+    <div>
+      <span class="module-kicker">Abastecimiento</span>
+      <h1>Gestion de Proveedores</h1>
+      <p>Mantiene datos de contacto y organizacion de los proveedores del negocio.</p>
+    </div>
+
+    <div class="module-header-actions">
+      <a routerLink="/panelAdmin" class="btn module-back-button">Volver al panel</a>
+      <button class="btn module-primary-button" (click)="abrirFormulario()">Nuevo proveedor</button>
+    </div>
+  </div>
+
+  @if (mensajeExito) {
+    <div class="alert alert-success border-0 module-alert">{{ mensajeExito }}</div>
+  }
+
+  @if (mensajeError) {
+    <div class="alert alert-danger border-0 module-alert">{{ mensajeError }}</div>
+  }
+
+  @if (mostrarFormulario) {
+    <div class="module-form-card">
+      <div class="module-form-head">
+        <h5>{{ modoEdicion ? 'Editar proveedor' : 'Nuevo proveedor' }}</h5>
+      </div>
+
+      <div class="module-form-body">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label small fw-bold">Nombre</label>
+            <input
+              class="form-control module-control"
+              [class.input-error]="tieneError('nombre')"
+              placeholder="Nombre del proveedor"
+              [(ngModel)]="nuevoProveedor.nombre"
+              (ngModelChange)="limpiarError('nombre')"
+            />
+            @if (tieneError('nombre')) {
+              <small class="text-danger fw-semibold d-block mt-1">{{ tieneError('nombre') }}</small>
+            }
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold">Telefono</label>
+            <input
+              class="form-control module-control"
+              [class.input-error]="tieneError('telefono')"
+              placeholder="10 digitos"
+              [(ngModel)]="nuevoProveedor.telefono"
+              (ngModelChange)="limpiarError('telefono')"
+            />
+            @if (tieneError('telefono')) {
+              <small class="text-danger fw-semibold d-block mt-1">{{ tieneError('telefono') }}</small>
+            }
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold">Correo</label>
+            <input
+              class="form-control module-control"
+              [class.input-error]="tieneError('correo')"
+              placeholder="Ej. ferre@gmail.com"
+              [(ngModel)]="nuevoProveedor.correo"
+              (ngModelChange)="limpiarError('correo')"
+            />
+            @if (tieneError('correo')) {
+              <small class="text-danger fw-semibold d-block mt-1">{{ tieneError('correo') }}</small>
+            }
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold">Direccion</label>
+            <input
+              class="form-control module-control"
+              [class.input-error]="tieneError('direccion')"
+              placeholder="Ubicacion del proveedor"
+              [(ngModel)]="nuevoProveedor.direccion"
+              (ngModelChange)="limpiarError('direccion')"
+            />
+            @if (tieneError('direccion')) {
+              <small class="text-danger fw-semibold d-block mt-1">{{ tieneError('direccion') }}</small>
+            }
+          </div>
+        </div>
+
+        <div class="module-form-actions">
+          <button class="btn module-ghost-button" (click)="cerrarFormulario()">Cancelar</button>
+          <button class="btn module-primary-button" (click)="guardarProveedor()">
+            {{ textoBotonGuardar }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="module-table-card">
+    <div class="table-responsive">
+      <table class="table module-table align-middle mb-0">
+        <thead>
+          <tr>
+            <th class="ps-4">Nombre</th>
+            <th class="ps-4">Correo</th>
+            <th class="ps-4">Telefono</th>
+            <th class="ps-4">Direccion</th>
+            <th class="text-end pe-4">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (proveedores.length > 0) {
+            @for (item of proveedores; track item.idProvedor) {
+              <tr>
+                <td class="ps-4 fw-medium text-dark">{{ item.nombre }}</td>
+                <td class="ps-4 fw-medium text-dark">{{ item.correo }}</td>
+                <td class="ps-4 fw-medium text-dark">{{ item.telefono }}</td>
+                <td class="ps-4 fw-medium text-dark">{{ item.direccion }}</td>
+                <td class="text-end pe-4">
+                  <div class="module-actions justify-content-end">
+                    <button class="btn module-table-button" (click)="editarProveedor(item)">Editar</button>
+                    <button class="btn module-table-button danger" (click)="eliminar(item.idProvedor)">
+                      Eliminar
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          } @else {
+            <tr>
+              <td colspan="5" class="text-center py-5 text-muted">
+                No hay proveedores registrados en esta parte.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

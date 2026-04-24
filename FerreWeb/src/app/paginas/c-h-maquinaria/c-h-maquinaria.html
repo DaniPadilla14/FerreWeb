@@ -1,0 +1,33 @@
+
+<div class="row justify-content-center g-3">
+  <div class="col-auto" *ngFor="let herramienta of herramientasMaquinaria">
+    <div class="card">
+      <img [src]="herramienta.imagen" class="card-img-top" alt="Herramienta" />
+
+      <div class="card-body"> 
+        <h5 class="card-title">{{ herramienta.nombre }}</h5>
+
+        <p class="card-text text-justify">
+          {{ herramienta.descripcion }}
+        </p>
+
+        <p class="card-text">Precio ${{ herramienta.precio }}.00</p>
+
+        <div class="mb-2">
+          <label>Cantidad:</label>
+          <input type="number" class="form-control w-50" [(ngModel)]="herramienta.cantidad" min="1" />
+        </div>
+
+        <button class="btn btn-outline-primary" (click)="agregarCarrito(herramienta)">
+          Agregar al carrito
+        </button>
+
+        <div *ngIf="herramienta.mensajeCarrito" class="alert alert-success mt-2">
+          {{ herramienta.mensajeCarrito }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

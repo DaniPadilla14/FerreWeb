@@ -1,0 +1,125 @@
+<div class="container d-flex justify-content-center align-items-center my-5">
+  <div class="card border-0 shadow-lg register-card">
+    <div class="card-body p-4 p-md-5">
+      
+      <div class="text-center mb-4">
+        <h2 class="fw-bold text-dark">Crear cuenta</h2>
+        <p class="text-muted small">Únete a nuestra comunidad hoy mismo</p>
+      </div>
+
+      <form (ngSubmit)="registrar()">
+        
+        <div class="mb-3">
+          <label class="form-label fw-semibold small">Nombre y Apellido</label>
+          <div class="input-group has-validation">
+            <span class="input-group-text border-end-0 bg-white">
+              <i class="bi bi-person text-muted"></i>
+            </span>
+            <input
+              type="text"
+              class="form-control border-start-0 ps-0 custom-input"
+              [(ngModel)]="nombre"
+              (ngModelChange)="validarNombre()"
+              name="nombre"
+              required
+              placeholder="Juan Pérez"
+              [ngClass]="{ 'is-invalid': errores.nombre }"
+            />
+            <div *ngIf="errores.nombre" class="invalid-feedback">
+              {{ errores.nombre }}
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold small">Teléfono</label>
+          <div class="input-group has-validation">
+            <span class="input-group-text border-end-0 bg-white">
+              <i class="bi bi-telephone text-muted"></i>
+            </span>
+            <input
+              class="form-control border-start-0 ps-0 custom-input"
+              [(ngModel)]="telefono"
+              (ngModelChange)="validarTelefono()"
+              name="telefono"
+              required
+              placeholder="Ej. 123456789"
+              [ngClass]="{ 'is-invalid': errores.telefono }"
+            />
+            <div *ngIf="errores.telefono" class="invalid-feedback">
+              {{ errores.telefono }}
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold small">Correo electrónico</label>
+          <div class="input-group has-validation">
+            <span class="input-group-text border-end-0 bg-white">
+              <i class="bi bi-envelope text-muted"></i>
+            </span>
+            <input
+              type="email"
+              class="form-control border-start-0 ps-0 custom-input"
+              [(ngModel)]="correo"
+              name="correo"
+              required
+              placeholder="correo@ejemplo.com"
+              [ngClass]="{ 'is-invalid': errores.correo }"
+            />
+            <div *ngIf="errores.correo" class="invalid-feedback">
+              {{ errores.correo }}
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-semibold small">Contraseña</label>
+          <div class="input-group has-validation">
+            <span class="input-group-text border-end-0 bg-white">
+              <i class="bi bi-lock text-muted"></i>
+            </span>
+            <input
+              type="password"
+              class="form-control border-start-0 ps-0 custom-input"
+              [(ngModel)]="contrasenia"
+              (ngModelChange)="validarContrasenia()"
+              name="contrasenia"
+              required
+              placeholder="Mínimo 6 caracteres"
+              [ngClass]="{ 'is-invalid': errores.contrasenia }"
+            />
+            <div *ngIf="errores.contrasenia" class="invalid-feedback">
+              {{ errores.contrasenia }}
+            </div>
+          </div>
+        </div>
+
+        <div class="d-grid mb-3">
+          <button type="submit" class="btn btn-primary btn-lg fw-bold shadow-sm py-2 btn-register">
+            Registrarse
+          </button>
+        </div>
+
+        <div *ngIf="mensaje" class="alert alert-success d-flex align-items-center py-2 fade show" role="alert">
+          <i class="bi bi-check-circle-fill me-2"></i>
+          <small>{{ mensaje }}</small>
+        </div>
+
+        <div *ngIf="error" class="alert alert-danger d-flex align-items-center py-2 fade show" role="alert">
+          <i class="bi bi-exclamation-octagon-fill me-2"></i>
+          <small>{{ error }}</small>
+        </div>
+
+      </form>
+
+      <div class="text-center mt-4">
+        <p class="text-muted small">
+          ¿Ya tienes una cuenta? 
+          <a routerLink="/login" class="text-primary fw-bold text-decoration-none">Inicia sesión</a>
+        </p>
+      </div>
+      
+    </div>
+  </div>
+</div>

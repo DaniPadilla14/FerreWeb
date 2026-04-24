@@ -1,0 +1,16 @@
+<!-- Layout cliente -->
+<div *ngIf="mostrarLayoutCliente()">
+  <app-titulo></app-titulo>
+  <app-navegacion></app-navegacion>
+</div>
+
+<!-- Layout admin -->
+<div *ngIf="!mostrarLayoutCliente()">
+  <!-- Aquí puedes poner un navbar especial de admin si quieres -->
+</div>
+
+<router-outlet></router-outlet>
+
+<div *ngIf="mostrarLayoutCliente()">
+  <app-piepagina></app-piepagina>
+</div>

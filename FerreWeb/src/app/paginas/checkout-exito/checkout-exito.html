@@ -1,0 +1,16 @@
+<section class="container py-5">
+  <div class="alert alert-success">
+    <h2 class="mb-3">Pago completado</h2>
+    <p class="mb-3">Stripe confirmo la compra y el carrito fue vaciado.</p>
+
+    @if (ventaConfirmada) {
+      <p class="mb-3">
+        Se registro una venta por <strong>{{ ventaConfirmada.total | currency: 'MXN' }}</strong>
+        con {{ ventaConfirmada.totalProductos }} productos.
+      </p>
+    }
+
+    <a routerLink="/mis-pedidos" class="btn btn-success me-2">Ver mis pedidos</a>
+    <a routerLink="/paginaPrincipal" class="btn btn-outline-secondary">Volver al inicio</a>
+  </div>
+</section>

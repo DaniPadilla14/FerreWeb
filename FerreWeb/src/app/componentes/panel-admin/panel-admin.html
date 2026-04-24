@@ -1,0 +1,168 @@
+<section class="admin-shell">
+  <div class="admin-hero">
+    <div class="admin-hero-copy">
+      <span class="admin-kicker">Panel administrativo</span>
+      <h1>Una vista clara para operar el negocio sin perder tiempo.</h1>
+      <p>
+        Bienvenido {{ nombre }}. Desde aqui puedes revisar ventas del dia, entrar a los modulos
+        principales y mantener el catalogo bajo control con una interfaz mas limpia.
+      </p>
+
+      <div class="admin-hero-meta">
+        <span>Actualizado {{ ultimaActualizacion | date: 'shortTime' }}</span>
+        <span>{{ ultimaActualizacion | date: 'fullDate' }}</span>
+        <span>{{ estadoDelDia }}</span>
+      </div>
+    </div>
+
+    <div class="admin-hero-actions">
+      <button class="btn admin-primary" (click)="refrescarPanel()">Actualizar panel</button>
+      <a class="btn admin-secondary" routerLink="/gestion-productos">Ir a productos</a>
+      <button class="btn admin-tertiary" (click)="logout()">Cerrar sesion</button>
+    </div>
+  </div>
+
+  <div class="admin-overview-grid">
+    <article class="overview-card overview-card-accent">
+      <span class="overview-label">Total vendido hoy</span>
+      <strong>{{ totalVendidoHoy | currency: 'MXN' : 'symbol' : '1.0-0' }}</strong>
+      <p>Resumen comercial actualizado con las compras confirmadas hoy.</p>
+    </article>
+
+    <article class="overview-card">
+      <span class="overview-label">Pedidos de hoy</span>
+      <strong>{{ pedidosHoy }}</strong>
+      <p>Numero de compras registradas durante la jornada actual.</p>
+    </article>
+
+    <article class="overview-card">
+      <span class="overview-label">Productos vendidos</span>
+      <strong>{{ productosVendidosHoy }}</strong>
+      <p>Unidades vendidas considerando todas las compras del dia.</p>
+    </article>
+
+    <article class="overview-card">
+      <span class="overview-label">Ticket promedio</span>
+      <strong>{{ ticketPromedioHoy | currency: 'MXN' : 'symbol' : '1.0-0' }}</strong>
+      <p>Promedio por compra para evaluar el ritmo comercial del dia.</p>
+    </article>
+  </div>
+
+  <div class="admin-main-grid">
+    <section class="admin-panel-card admin-panel-card-wide">
+      <div class="section-header">
+        <div>
+          <span class="admin-kicker muted">Gestion principal</span>
+          <h2>Accesos operativos</h2>
+        </div>
+        <p>Todo lo importante queda a un clic para reducir pasos dentro del panel.</p>
+      </div>
+
+      <div class="admin-grid">
+        @for (modulo of modulos; track modulo.titulo) { 
+          <article class="admin-card" [class.admin-card-featured]="modulo.destacado">
+            <div class="admin-card-top">
+              <div class="card-icon">{{ modulo.icono }}</div>
+              <span class="admin-card-tag">{{ modulo.etiqueta }}</span>
+            </div>
+            <div class="admin-card-copy">
+              <h3>{{ modulo.titulo }}</h3>
+              <p>{{ modulo.descripcion }}</p>
+            </div>
+            <button class="btn admin-card-button" [routerLink]="modulo.ruta">{{ modulo.accion }}</button>
+          </article>
+        }
+      </div>
+    </section>
+
+    <aside class="admin-panel-card">
+      <div class="section-header">
+        <div>
+          <span class="admin-kicker muted">Actividad comercial</span>
+          <h2>Ventas del dia</h2>
+        </div>
+      </div>
+
+      @if (ventasHoy.length) {
+        <div class="sales-list">
+          @for (venta of ventasHoy; track venta.id) {
+            <div class="sales-item">
+              <div class="sales-item-top">
+                <strong>{{ venta.total | currency: 'MXN' }}</strong>
+                <span>{{ venta.fechaIso | date: 'shortTime' }}</span>
+              </div>
+              <span>{{ venta.totalProductos }} productos vendidos</span>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <h3>Aun no hay ventas hoy</h3>
+          <p>Las compras exitosas se reflejaran aqui automaticamente durante el dia.</p>
+        </div>
+      }
+    </aside>
+  </div>
+
+  <div class="admin-bottom-grid">
+    <section class="admin-panel-card">
+      <div class="section-header">
+        <div>
+          <span class="admin-kicker muted">Productos mas vendidos</span>
+          <h2>Top del dia</h2>
+        </div>
+      </div>
+
+      @if (productosDestacados.length) {
+        <div class="top-products">
+          @for (producto of productosDestacados; track producto.nombre; let i = $index) {
+            <div class="top-product-item">
+              <span class="top-rank">0{{ i + 1 }}</span>
+              <div>
+                <strong>{{ producto.nombre }}</strong>
+                <span>{{ producto.unidades }} unidades · {{ producto.total | currency: 'MXN' }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-state compact">
+          <p>No hay productos destacados todavia porque aun no se registran ventas hoy.</p>
+        </div>
+      }
+    </section>
+
+    <section class="admin-panel-card">
+      <div class="section-header">
+        <div>
+          <span class="admin-kicker muted">Estado del panel</span>
+          <h2>Checklist rapido</h2>
+        </div>
+      </div>
+
+      <div class="checklist">
+        <div class="check-item">
+          <span class="check-dot"></span>
+          <div>
+            <strong>Catalogo operativo</strong>
+            <p>Productos, categorias y proveedores disponibles para gestion inmediata.</p>
+          </div>
+        </div>
+        <div class="check-item">
+          <span class="check-dot"></span>
+          <div>
+            <strong>Ventas visibles</strong>
+            <p>El panel ya refleja ventas del dia a partir de compras exitosas.</p>
+          </div>
+        </div>
+        <div class="check-item">
+          <span class="check-dot"></span>
+          <div>
+            <strong>Lectura rapida</strong>
+            <p>Metrica diaria, ticket promedio y ranking de productos al frente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>

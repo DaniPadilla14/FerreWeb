@@ -1,0 +1,34 @@
+<div class="row justify-content-center g-3">
+  
+  @for(producto of jardineria; track producto.idProducto){
+  <div class="col-auto">
+    <div class="card">
+      <img src="/destornillador.png" class="card-img-top" alt="Producto" />
+
+      <div class="card-body">
+
+        <h5 class="card-title">
+          {{ producto.nombre }}
+        </h5>
+
+        <p class="card-text text-justify">
+          {{ producto.descripcion }} 
+        </p>
+
+        <p class="card-text">
+          Precio ${{ producto.precio }}.00
+        </p>
+
+        <!-- BOTON VER MAS -->
+        <a 
+        class="btn btn-outline-secondary mb-2"
+        [routerLink]="['/detalle-producto', producto.idProducto]">
+        Ver más
+        </a>
+
+      </div>
+    </div>
+  </div>
+  }
+
+</div>

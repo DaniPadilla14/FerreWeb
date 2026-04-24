@@ -1,0 +1,97 @@
+<section class="home-shell">
+  <div class="hero-panel">
+    <div class="hero-copy">
+      <span class="hero-kicker">Ferreteria con catalogo digital</span>
+      <h1>Herramientas y materiales listos para tu siguiente proyecto.</h1>
+      <p>
+        Encuentra productos para obra, reparacion, jardin y taller desde una experiencia mas clara y
+        rapida.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn hero-primary" routerLink="/c-h-manuales">Explorar catalogo</a>
+        <a class="btn hero-secondary" routerLink="/carritoCompras">Ir al carrito</a>
+      </div>
+
+
+    </div>
+
+    <div class="hero-summary">
+      <div class="summary-card">
+        <span class="summary-value">{{ productos.length }}</span>
+        <span class="summary-label">Productos disponibles</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-value">5</span>
+        <span class="summary-label">Lineas principales</span>
+      </div>
+      <div class="summary-highlight">
+        <h2>Compra mejor organizada</h2>
+        <p>Catalogo, detalle de producto y carrito listos para una compra mas directa.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="feature-strip">
+    <article class="feature-card">
+      <span>Compra guiada</span>
+      <p>Acceso rapido a categorias, detalle y carrito para comprar sin perderte.</p>
+    </article>
+    <article class="feature-card">
+      <span>Marcas y categorias</span>
+      <p>Busca por tipo de herramienta, proyecto o material desde una misma interfaz.</p>
+    </article>
+    <article class="feature-card">
+      <span>Pedidos mas claros</span>
+      <p>Flujo pensado para revisar tu compra y pasar al pago con menos pasos.</p>
+    </article>
+  </div>
+
+  <div class="section-heading">
+    <div>
+      <span class="section-kicker">Seleccion destacada</span>
+      <h2>Productos recomendados</h2>
+    </div>
+    <p>Una vista mas limpia para descubrir productos sin perder el estilo actual de FerreWeb.</p>
+  </div>
+
+  <div class="product-grid">
+    @for (producto of productos.slice(0, 8); track producto.idProducto) {
+      <article class="product-card">
+        <div class="product-image-wrap">
+          <img
+            [src]="
+              producto.imagen
+                ? producto.imagen
+                : 'assets/default.png'
+            "
+            alt="Producto"
+            class="card-img-top"
+          />
+        </div>
+
+        <div class="card-body">
+          <span class="product-badge">Disponible</span>
+
+          <h5 class="card-title">
+            {{ producto.nombre }}
+          </h5>
+
+          <p class="card-text text-justify">
+            {{ producto.descripcion }}
+          </p>
+
+          <div class="product-footer">
+            <p class="card-text product-price">Precio ${{ producto.precio }}.00</p>
+
+            <a class="btn product-button" [routerLink]="['/detalle-producto', producto.idProducto]">
+              Ver mas
+            </a>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+
+  
+</section>

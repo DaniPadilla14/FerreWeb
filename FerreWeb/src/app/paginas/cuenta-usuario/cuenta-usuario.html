@@ -1,0 +1,121 @@
+<div class="container mt-5 d-flex justify-content-center">
+  <div class="card border-0 shadow-lg p-4 custom-form-card">
+    <div class="text-center mb-4">
+      <div class="profile-icon-wrapper mb-2">
+        <i class="bi bi-person-circle text-primary display-4"></i>
+      </div>
+      <h3 class="fw-bold">Mi cuenta</h3>
+      <p class="text-muted small">Actualiza tu informacion personal</p>
+    </div>
+
+    <div *ngIf="mensajeExito" class="alert alert-success border-0 shadow-sm py-2">
+      {{ mensajeExito }}
+    </div>
+
+    <div *ngIf="mensajeError" class="alert alert-danger border-0 shadow-sm py-2">
+      {{ mensajeError }}
+    </div>
+
+    <form (ngSubmit)="actualizarUsuario()" #form="ngForm">
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Nombre completo</label>
+        <div class="input-group">
+          <span class="input-group-text bg-light border-end-0"><i class="bi bi-person"></i></span>
+          <input
+            class="form-control bg-light border-start-0 ps-0"
+            [class.input-error]="erroresFormulario['nombre']"
+            [(ngModel)]="usuario.nombre"
+            (ngModelChange)="limpiarError('nombre')"
+            name="nombre"
+            required
+            #nombre="ngModel"
+            placeholder="Ej. Juan Perez"
+          />
+        </div>
+        <div class="text-danger extra-small mt-1" *ngIf="erroresFormulario['nombre']">
+          <i class="bi bi-exclamation-circle-fill"></i> {{ erroresFormulario['nombre'] }}
+        </div>
+        <div class="text-danger extra-small mt-1" *ngIf="nombre.invalid && nombre.touched">
+          <i class="bi bi-exclamation-circle-fill"></i> El nombre es obligatorio
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Correo electronico</label>
+        <div class="input-group">
+          <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope"></i></span>
+          <input
+            type="email"
+            class="form-control bg-light border-start-0 ps-0"
+            [class.input-error]="erroresFormulario['correo']"
+            [(ngModel)]="usuario.correo"
+            (ngModelChange)="limpiarError('correo')"
+            name="correo"
+            #correo="ngModel"
+            placeholder="correo@ejemplo.com"
+          />
+        </div>
+        <div class="text-danger extra-small mt-1" *ngIf="erroresFormulario['correo']">
+          <i class="bi bi-exclamation-circle-fill"></i> {{ erroresFormulario['correo'] }}
+        </div>
+        <div class="text-danger extra-small mt-1" *ngIf="correo.value && correo.invalid && correo.touched">
+          <i class="bi bi-exclamation-circle-fill"></i> Introduce un correo valido
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Telefono</label>
+        <div class="input-group">
+          <span class="input-group-text bg-light border-end-0"><i class="bi bi-telephone"></i></span>
+          <input
+            type="tel"
+            class="form-control bg-light border-start-0 ps-0"
+            [class.input-error]="erroresFormulario['telefono']"
+            [(ngModel)]="usuario.telefono"
+            (ngModelChange)="limpiarError('telefono')"
+            name="telefono"
+            placeholder="+52 ..."
+          />
+        </div>
+        <div class="text-danger extra-small mt-1" *ngIf="erroresFormulario['telefono']">
+          <i class="bi bi-exclamation-circle-fill"></i> {{ erroresFormulario['telefono'] }}
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Nueva contrasena</label>
+        <div class="input-group">
+          <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock"></i></span>
+          <input
+            class="form-control bg-light border-start-0 border-end-0 ps-0"
+            [class.input-error]="erroresFormulario['contrasenia']"
+            [type]="mostrarContrasenia ? 'text' : 'password'"
+            [(ngModel)]="usuario.contrasenia"
+            (ngModelChange)="limpiarError('contrasenia')"
+            name="contrasenia"
+            placeholder="Dejar en blanco para no cambiar"
+            minlength="6"
+            #contrasenia="ngModel"
+          />
+          <button
+            class="btn btn-light border border-start-0 text-muted"
+            type="button"
+            (click)="mostrarContrasenia = !mostrarContrasenia"
+          >
+            <i [class]="mostrarContrasenia ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+          </button>
+        </div>
+        <div class="text-danger extra-small mt-1" *ngIf="erroresFormulario['contrasenia']">
+          <i class="bi bi-exclamation-circle-fill"></i> {{ erroresFormulario['contrasenia'] }}
+        </div>
+        <div class="text-danger extra-small mt-1" *ngIf="contrasenia.invalid && contrasenia.touched">
+          <i class="bi bi-exclamation-circle-fill"></i> Minimo 6 caracteres
+        </div>
+      </div>
+
+      <div class="d-grid">
+        <button class="btn btn-primary btn-lg shadow-sm fw-bold py-2">Guardar cambios</button>
+      </div>
+    </form>
+  </div>
+</div>

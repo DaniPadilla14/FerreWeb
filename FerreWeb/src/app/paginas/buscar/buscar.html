@@ -1,0 +1,65 @@
+<section class="search-shell">
+  <div class="search-header">
+    <span class="search-kicker">Busqueda inteligente</span>
+    <h1>{{ termino ? 'Resultados para "' + termino + '"' : 'Explora el catalogo' }}</h1>
+    <p>
+      {{ resultados.length }} resultado(s) encontrados de {{ totalProductos }} producto(s)
+      disponibles.
+    </p>
+  </div>
+
+  @if (sugerencias.length > 0 && resultados.length === 0) {
+    <div class="search-empty">
+      <h2>No encontramos coincidencias exactas</h2>
+      <p>Prueba con estas sugerencias cercanas:</p>
+
+      <div class="search-tags">
+        @for (sugerencia of sugerencias; track sugerencia) {
+          <a class="search-tag" [routerLink]="['/buscar']" [queryParams]="{ q: sugerencia }">
+            {{ sugerencia }}
+          </a>
+        }
+      </div>
+    </div>
+  } @else if (resultados.length === 0) {
+    <div class="search-empty">
+      <h2>No se encontraron resultados</h2>
+      <p>
+        Intenta buscar por nombre, marca, categoria o una palabra de la descripcion del producto.
+      </p>
+    </div>
+  }
+
+  @if (sugerencias.length > 0 && resultados.length > 0) {
+    <div class="search-suggestions-inline">
+      <span>Tambien puedes probar:</span>
+      @for (sugerencia of sugerencias; track sugerencia) {
+        <a class="search-tag" [routerLink]="['/buscar']" [queryParams]="{ q: sugerencia }">
+          {{ sugerencia }}
+        </a>
+      }
+    </div>
+  }
+
+  <div class="search-grid" *ngIf="resultados.length > 0">
+    <article class="search-card" *ngFor="let producto of resultados">
+      <div class="search-image-wrap">
+        <img [src]="producto.imagen || 'assets/default.png'" [alt]="producto.nombre" />
+      </div>
+
+      <div>
+        <span class="product-badge">{{ producto.nombreCategoria || 'Disponible' }}</span>
+        <h2>{{ producto.nombre }}</h2>
+        <p class="search-meta">{{ producto.marca }} · {{ producto.nombreProvedor || 'FerreWeb' }}</p>
+        <p>{{ producto.descripcion }}</p>
+      </div>
+
+      <div class="search-footer">
+        <strong>${{ producto.precio }}</strong>
+        <a class="btn search-button" [routerLink]="['/detalle-producto', producto.idProducto]">
+          Ver mas
+        </a>
+      </div>
+    </article>
+  </div>
+</section>

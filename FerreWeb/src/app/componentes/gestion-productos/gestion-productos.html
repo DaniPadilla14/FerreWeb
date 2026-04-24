@@ -1,0 +1,205 @@
+<section class="admin-module">
+  <div class="module-header">
+    <div>
+      <span class="module-kicker">Inventario</span>
+      <h1>Gestion de Productos</h1>
+      <p>Administra existencias, precios, categorias y proveedores del catalogo.</p>
+    </div>
+
+    <div class="module-header-actions">
+      <a routerLink="/panelAdmin" class="btn module-back-button">Volver al panel</a>
+      <button class="btn module-primary-button" (click)="abrirFormulario()">Nuevo producto</button>
+    </div>
+  </div>
+
+  @if (mensajeExito) {
+    <div class="alert alert-success border-0 module-alert">{{ mensajeExito }}</div>
+  }
+  @if (mensajeError) {
+    <div class="alert alert-danger border-0 module-alert">{{ mensajeError }}</div>
+  }
+
+  <div class="module-filter-card">
+    <label class="module-filter-label" for="categoriaFiltro">Filtrar por categoria</label>
+    <select id="categoriaFiltro" class="form-select module-select" (change)="filtrarCategoria($event)">
+      <option value="Todas">Todas las categorias</option>
+      @for (cat of categoriasFiltro; track cat) {
+        <option [value]="cat">{{ cat }}</option>
+      }
+    </select>
+  </div>
+
+  @if (mostrarFormulario) {
+    <div class="module-form-card">
+      <div class="module-form-head">
+        <h5>{{ modoEdicion ? 'Editar producto' : 'Nuevo producto' }}</h5>
+      </div>
+      <div class="module-form-body">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label small fw-bold">Nombre</label>
+            <input
+              class="form-control module-control"
+              [class.input-error]="tieneError('nombre')"
+              [(ngModel)]="nuevoProducto.nombre"
+              (ngModelChange)="limpiarError('nombre')"
+              placeholder="Nombre del producto"
+            />
+            @if (tieneError('nombre')) {
+              <small class="text-danger fw-semibold d-block mt-1">{{ tieneError('nombre') }}</small>
+            }
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold">Marca</label>
+            <input
+              class="form-control module-control"
+              [class.input-error]="tieneError('marca')"
+              [(ngModel)]="nuevoProducto.marca"
+              (ngModelChange)="limpiarError('marca')"
+              placeholder="Ej: Truper"
+            />
+            @if (tieneError('marca')) {
+              <small class="text-danger fw-semibold d-block mt-1">{{ tieneError('marca') }}</small>
+            }
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold">Categoria</label>
+            <select
+              class="form-select module-select"
+              [class.input-error]="tieneError('idCategoria')"
+              [(ngModel)]="nuevoProducto.idCategoria"
+              (ngModelChange)="limpiarError('idCategoria')"
+            >
+              <option value="" disabled>Seleccionar...</option>
+              @for (cat of categorias; track cat.idCategoria) {
+                <option [value]="cat.idCategoria">{{ cat.nombre }}</option>
+              }
+            </select>
+            @if (tieneError('idCategoria')) {
+              <small class="text-danger fw-semibold d-block mt-1">{{ tieneError('idCategoria') }}</small>
+            }
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold">Precio</label>
+            <div class="input-group">
+              <span class="input-group-text module-addon">$</span>
+              <input
+                type="number"
+                class="form-control module-control"
+                [class.input-error]="tieneError('precio')"
+                [(ngModel)]="nuevoProducto.precio"
+                (ngModelChange)="limpiarError('precio')"
+              />
+            </div>
+            @if (tieneError('precio')) {
+              <small class="text-danger fw-semibold d-block mt-1">{{ tieneError('precio') }}</small>
+            }
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold">Stock inicial</label>
+            <input
+              type="number"
+              class="form-control module-control"
+              [class.input-error]="tieneError('stock')"
+              [(ngModel)]="nuevoProducto.stock"
+              (ngModelChange)="limpiarError('stock')"
+            />
+            @if (tieneError('stock')) {
+              <small class="text-danger fw-semibold d-block mt-1">{{ tieneError('stock') }}</small>
+            }
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold">Proveedor</label>
+            <select
+              class="form-select module-select"
+              [class.input-error]="tieneError('idProvedor')"
+              [(ngModel)]="nuevoProducto.idProvedor"
+              (ngModelChange)="limpiarError('idProvedor')"
+            >
+              <option value="" disabled>Seleccionar...</option>
+              @for (prov of proveedores; track prov.idProvedor) {
+                <option [value]="prov.idProvedor">{{ prov.nombre }}</option>
+              }
+            </select>
+            @if (tieneError('idProvedor')) {
+              <small class="text-danger fw-semibold d-block mt-1">{{ tieneError('idProvedor') }}</small>
+            }
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-bold">Descripcion</label>
+            <input
+              class="form-control module-control"
+              [class.input-error]="tieneError('descripcion')"
+              [(ngModel)]="nuevoProducto.descripcion"
+              (ngModelChange)="limpiarError('descripcion')"
+              placeholder="Detalles tecnicos..."
+            />
+            @if (tieneError('descripcion')) {
+              <small class="text-danger fw-semibold d-block mt-1">{{ tieneError('descripcion') }}</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small fw-bold">Imagen</label>
+            <input type="file" class="form-control module-control" (change)="onFileSelected($event)" />
+          </div>
+        </div>
+        <div class="module-form-actions">
+          <button class="btn module-ghost-button" (click)="cerrarFormulario()">Cancelar</button>
+          <button class="btn module-primary-button" (click)="guardarProducto()">
+            {{ textoBotonGuardar }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="module-table-card">
+    <div class="table-responsive">
+      <table class="table module-table align-middle mb-0">
+        <thead>
+          <tr>
+            <th class="ps-4">Informacion del producto</th>
+            <th>Precio unitario</th>
+            <th class="text-center">Stock actual</th>
+            <th class="text-end pe-4">Gestion</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngIf="productosFiltrados.length === 0">
+            <td colspan="4" class="text-center py-5 text-muted small">
+              No se encontraron productos disponibles.
+            </td>
+          </tr>
+
+          <tr *ngFor="let item of productosFiltrados">
+            <td class="ps-4">
+              <div class="fw-bold text-dark mb-0">{{ item.nombre }}</div>
+              <div class="text-muted module-meta-text">Marca: {{ item.marca }}</div>
+            </td>
+
+            <td>
+              <span class="fw-bold text-dark">${{ item.precio }}</span>
+            </td>
+
+            <td class="text-center">
+              <span class="module-stock-badge" [ngClass]="item.stock < 5 ? 'danger' : 'ok'">
+                {{ item.stock }} unidades
+              </span>
+            </td>
+
+            <td class="text-end pe-4">
+              <div class="module-actions justify-content-end">
+                <button class="btn module-table-button" (click)="editarProducto(item)">Editar</button>
+                <button class="btn module-table-button danger" (click)="eliminar(item.idProducto)">
+                  Eliminar
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

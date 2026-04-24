@@ -1,0 +1,51 @@
+<section *ngIf="producto" class="detail-shell">
+  <button class="btn btn-outline-secondary btn-regresar" type="button" (click)="regresar()">
+    Regresar
+  </button>
+
+  <div class="detail-card">
+    <div class="detail-visual">
+      <div class="col-md-5 text-center">
+        <img
+          [src]="
+            producto.imagen
+              ?  producto.imagen
+              : 'assets/default.png'
+          "
+          alt="Producto"
+          class="card-img-top"
+        />
+      </div>
+
+
+    </div>
+
+    <div class="detail-copy">
+      <span class="detail-kicker">Detalle del producto</span>
+      <h1>{{ producto.nombre }}</h1>
+      <p class="detail-description">{{ producto.descripcion }}</p>
+
+      <div class="detail-price-row">
+        <strong>${{ producto.precio }}.00</strong>
+        <span>Precio unitario</span>
+      </div>
+
+      <div class="detail-actions">
+        <label for="cantidadProducto">Cantidad</label>
+        <input
+          id="cantidadProducto"
+          type="number"
+          class="form-control detail-quantity"
+          [(ngModel)]="cantidad"
+          min="1"
+        />
+
+        <button class="btn detail-button" (click)="agregarCarrito()">Agregar al carrito</button>
+      </div>
+
+      <div *ngIf="mensajeCarrito" class="detail-toast">
+        {{ mensajeCarrito }}
+      </div>
+    </div>
+  </div>
+</section>

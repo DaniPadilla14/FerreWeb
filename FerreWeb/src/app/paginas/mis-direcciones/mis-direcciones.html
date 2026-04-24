@@ -1,0 +1,163 @@
+<section class="address-shell">
+  <div class="address-hero">
+    <div>
+      <span class="address-kicker">Cuenta del cliente</span>
+      <h1>Mis direcciones</h1>
+      <p>
+        Guarda tu direccion principal y manten tus datos de entrega listos para futuras compras.
+      </p>
+    </div>
+
+    <div class="address-hero-actions">
+      <button class="btn address-primary" type="button" (click)="abrirFormularioNuevaDireccion()">
+        Agregar direccion
+      </button>
+      <a class="btn address-secondary" routerLink="/cuenta-usuario">Ver mi cuenta</a>
+    </div>
+  </div>
+
+  @if (mensajeExito) {
+    <div class="alert alert-success border-0 shadow-sm">{{ mensajeExito }}</div>
+  }
+
+  @if (mensajeError) {
+    <div class="alert alert-danger border-0 shadow-sm">{{ mensajeError }}</div>
+  }
+
+  <div class="address-overview-grid">
+    <article class="address-summary-card address-summary-accent">
+      <span class="summary-label">Direccion principal</span>
+      @if (direccionPrincipal) {
+        <strong>{{ formatearDireccion(direccionPrincipal) }}</strong>
+        <p>{{ direccionPrincipal.referencia || 'Sin referencia adicional registrada.' }}</p>
+      } @else {
+        <strong>Aun no agregas una direccion</strong>
+        <p>Captura tus datos de envio para tenerlos listos dentro de tu cuenta.</p>
+      }
+    </article>
+
+    <article class="address-summary-card">
+      <span class="summary-label">Direcciones guardadas</span>
+      <strong>{{ totalDirecciones }}</strong>
+      <p>Tu panel esta listo para mostrar una o varias direcciones asociadas a tu cuenta.</p>
+    </article>
+  </div>
+
+  @if (mostrarFormulario) {
+    <div class="address-form-card">
+      <div class="section-head">
+        <div>
+          <span class="address-kicker muted">Formulario</span>
+          <h2>{{ tituloFormulario }}</h2>
+        </div>
+      </div>
+
+      <div class="address-form-grid">
+        <label>
+          <span>Calle</span>
+          <input [(ngModel)]="direccionForm.calle" placeholder="Ej. Avenida Juarez" />
+        </label>
+
+        <label>
+          <span>Numero</span>
+          <input [(ngModel)]="direccionForm.numero" placeholder="Ej. 245-B" />
+        </label>
+
+        <label>
+          <span>Colonia</span>
+          <input [(ngModel)]="direccionForm.colonia" placeholder="Ej. Centro" />
+        </label>
+
+        <label>
+          <span>Ciudad</span>
+          <input [(ngModel)]="direccionForm.ciudad" placeholder="Ej. Puebla" />
+        </label>
+
+        <label>
+          <span>Estado</span>
+          <input [(ngModel)]="direccionForm.estado" placeholder="Ej. Puebla" />
+        </label>
+
+        <label>
+          <span>Codigo postal</span>
+          <input [(ngModel)]="direccionForm.codigoPostal" placeholder="Ej. 72000" />
+        </label>
+
+        <label class="address-form-full">
+          <span>Referencia</span>
+          <textarea
+            [(ngModel)]="direccionForm.referencia"
+            rows="3"
+            placeholder="Ej. Porton negro, casa de dos pisos"
+          ></textarea>
+        </label>
+
+        <label class="address-switch">
+          <input type="checkbox" [(ngModel)]="direccionForm.esPrincipal" />
+          <span>Marcar como direccion principal</span>
+        </label>
+      </div>
+
+      <div class="address-form-actions">
+        <button class="btn address-secondary" type="button" (click)="cancelarFormulario()">
+          Cancelar
+        </button>
+        <button class="btn address-primary" type="button" (click)="guardarDireccion()">
+          {{ guardando ? 'Guardando...' : 'Guardar direccion' }}
+        </button>
+      </div>
+    </div>
+  }
+
+  <section class="address-list-card">
+    <div class="section-head">
+      <div>
+        <span class="address-kicker muted">Panel de direcciones</span>
+        <h2>Resumen guardado</h2>
+      </div>
+    </div>
+
+    @if (cargando) {
+      <div class="address-empty">
+        <p>Cargando direcciones...</p>
+      </div>
+    } @else if (direcciones.length > 0) {
+      <div class="address-list">
+        @for (direccion of direcciones; track direccion.id) {
+          <article class="address-item">
+            <div class="address-item-top">
+              <div>
+                <h3>{{ direccion.calle }} {{ direccion.numero }}</h3>
+                <p>{{ formatearDireccion(direccion) }}</p>
+              </div>
+
+              @if (direccion.esPrincipal) {
+                <span class="address-pill">Principal</span>
+              }
+            </div>
+
+            <p class="address-reference">
+              {{ direccion.referencia || 'Sin referencia adicional para esta direccion.' }}
+            </p>
+
+            <div class="address-item-actions">
+              <button class="btn address-secondary" type="button" (click)="editarDireccion(direccion)">
+                Editar
+              </button>
+              <button class="btn address-danger" type="button" (click)="eliminarDireccion(direccion.id)">
+                Eliminar
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="address-empty">
+        <h3>Aun no registras direcciones</h3>
+        <p>
+          Cuando completes tu primera direccion, aparecera aqui con un formato mas visual y ordenado.
+        </p>
+      </div>
+    }
+  </section>
+</section>

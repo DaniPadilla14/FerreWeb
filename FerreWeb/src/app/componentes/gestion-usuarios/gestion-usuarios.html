@@ -1,0 +1,58 @@
+<section class="admin-module">
+  <div class="module-header">
+    <div>
+      <span class="module-kicker">Clientes</span>
+      <h1>Gestion de Usuarios</h1>
+      <p>Consulta las cuentas registradas con rol de cliente dentro de la tienda.</p>
+    </div>
+
+    <a routerLink="/panelAdmin" class="btn module-back-button">Volver al panel</a>
+  </div>
+
+  @if (mensajeError) {
+    <div class="alert alert-danger border-0 module-alert">{{ mensajeError }}</div>
+  }
+
+  <div class="module-stats">
+    <article class="module-stat-card">
+      <span class="stat-label">Clientes registrados</span>
+      <strong>{{ totalClientes }}</strong>
+      <p>Vista general de las cuentas activas con acceso al panel cliente.</p>
+    </article>
+  </div>
+
+  <div class="module-table-card">
+    <div class="table-responsive">
+      <table class="table module-table align-middle mb-0">
+        <thead>
+          <tr>
+            <th class="ps-4">Nombre</th>
+            <th>Correo</th>
+            <th>Telefono</th>
+            <th>Rol</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (clientes.length > 0) {
+            @for (item of clientes; track item.idUsuario) {
+              <tr>
+                <td class="ps-4 fw-semibold">{{ item.nombre }}</td>
+                <td>{{ item.correo }}</td>
+                <td>{{ item.telefono || 'Sin telefono' }}</td>
+                <td>
+                  <span class="module-badge">{{ item.rol }}</span>
+                </td>
+              </tr>
+            }
+          } @else {
+            <tr>
+              <td colspan="4" class="text-center py-5 text-muted">
+                No hay clientes para mostrar en este momento.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,165 @@
+<section class="access-shell">
+  <div class="access-loader" *ngIf="procesandoAcceso">
+    <div class="access-loader-orbit"></div>
+    <div class="access-loader-card">
+      <div class="access-loader-logo-wrap">
+        <img src="logo_ferreweb.png" alt="Logo FerreWeb" class="access-loader-logo" />
+      </div>
+      <span class="access-loader-kicker">FerreWeb</span>
+      <p>{{ modo === 'login' ? 'Iniciando sesion...' : 'Creando tu cuenta...' }}</p>
+    </div>
+  </div>
+
+  <div class="access-panel">
+    <div class="access-brand">
+      <span class="access-kicker">Acceso FerreWeb</span>
+      <img src="logo_ferreweb.png" alt="Logo FerreWeb" class="access-logo" />
+      <h1>Entra o crea tu cuenta para seguir comprando.</h1>
+      <p>
+        Mantuvimos el azul y el logo de FerreWeb, pero ahora la entrada al panel de cliente tiene
+        una vista propia, mas clara y mas actual.
+      </p>
+
+      <div class="access-points">
+        <span>Catalogo rapido</span>
+        <span>Carrito listo para pagar</span>
+        <span>Cuenta de cliente en un solo lugar</span>
+      </div>
+    </div>
+
+    <div class="access-card">
+      <div class="access-tabs">
+        <button
+          type="button"
+          class="access-tab"
+          [class.active]="modo === 'login'"
+          (click)="cambiarModo('login')"
+        >
+          Iniciar sesion
+        </button>
+        <button
+          type="button"
+          class="access-tab"
+          [class.active]="modo === 'registro'"
+          (click)="cambiarModo('registro')"
+        >
+          Crear cuenta
+        </button>
+      </div>
+
+      <form *ngIf="modo === 'login'" class="access-form" (ngSubmit)="iniciarSesion()">
+        <div class="form-heading">
+          <h2>Bienvenido de vuelta</h2>
+          <p>Accede a tu carrito, pedidos y flujo de compra.</p>
+        </div>
+
+        <label for="correoLogin">Correo electronico</label>
+        <input
+          id="correoLogin"
+          type="email"
+          class="form-control"
+          [class.input-error]="erroresLogin['correo']"
+          placeholder="email@example.com"
+          [(ngModel)]="correo"
+          (ngModelChange)="limpiarErrorLogin('correo')"
+          name="correo"
+          required
+        />
+        <div *ngIf="erroresLogin['correo']" class="field-error">{{ erroresLogin['correo'] }}</div>
+
+        <label for="contraseniaLogin">Contrasena</label>
+        <input
+          id="contraseniaLogin"
+          type="password"
+          class="form-control"
+          [class.input-error]="erroresLogin['contrasenia']"
+          placeholder="Tu contrasena"
+          [(ngModel)]="contrasenia"
+          (ngModelChange)="limpiarErrorLogin('contrasenia')"
+          name="contrasenia"
+          required
+        />
+        <div *ngIf="erroresLogin['contrasenia']" class="field-error">
+          {{ erroresLogin['contrasenia'] }}
+        </div>
+
+        <button type="submit" class="btn access-primary" [disabled]="procesandoAcceso">
+          Entrar al panel
+        </button>
+
+        <div *ngIf="errorLogin" class="access-alert error">
+          {{ errorLogin }}
+        </div>
+      </form>
+
+      <form *ngIf="modo === 'registro'" class="access-form" (ngSubmit)="registrar()">
+        <div class="form-heading">
+          <h2>Crea tu cuenta</h2>
+          <p>Abre tu acceso para guardar compras y continuar desde cualquier momento.</p>
+        </div>
+
+        <label for="nombreRegistro">Nombre y apellido</label>
+        <input
+          id="nombreRegistro"
+          class="form-control"
+          [class.input-error]="errores['nombre']"
+          [(ngModel)]="nombre"
+          (ngModelChange)="limpiarErrorRegistro('nombre')"
+          name="nombre"
+          required
+        />
+        <div *ngIf="errores['nombre']" class="field-error">{{ errores['nombre'] }}</div>
+
+        <label for="telefonoRegistro">Telefono</label>
+        <input
+          id="telefonoRegistro"
+          class="form-control"
+          [class.input-error]="errores['telefono']"
+          [(ngModel)]="telefono"
+          (ngModelChange)="limpiarErrorRegistro('telefono')"
+          name="telefono"
+          required
+        />
+        <div *ngIf="errores['telefono']" class="field-error">{{ errores['telefono'] }}</div>
+
+        <label for="correoRegistro">Correo electronico</label>
+        <input
+          id="correoRegistro"
+          type="email"
+          class="form-control"
+          [class.input-error]="errores['correo']"
+          [(ngModel)]="correoRegistro"
+          (ngModelChange)="limpiarErrorRegistro('correo')"
+          name="correoRegistro"
+          required
+        />
+        <div *ngIf="errores['correo']" class="field-error">{{ errores['correo'] }}</div>
+
+        <label for="contraseniaRegistro">Contrasena</label>
+        <input
+          id="contraseniaRegistro"
+          type="password"
+          class="form-control"
+          [class.input-error]="errores['contrasenia']"
+          [(ngModel)]="contraseniaRegistro"
+          (ngModelChange)="limpiarErrorRegistro('contrasenia')"
+          name="contraseniaRegistro"
+          required
+        />
+        <div *ngIf="errores['contrasenia']" class="field-error">{{ errores['contrasenia'] }}</div>
+
+        <button type="submit" class="btn access-primary" [disabled]="procesandoAcceso">
+          Crear cuenta
+        </button>
+
+        <div *ngIf="mensajeRegistro" class="access-alert success">
+          {{ mensajeRegistro }}
+        </div>
+
+        <div *ngIf="errorRegistro" class="access-alert error">
+          {{ errorRegistro }}
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

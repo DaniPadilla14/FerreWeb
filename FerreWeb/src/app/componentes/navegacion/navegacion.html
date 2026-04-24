@@ -1,0 +1,105 @@
+<nav class="navbar navbar-expand-xl nav-shell p-0">
+  <div class="container-fluid nav-fondo">
+    <a class="brand-link" routerLink="paginaPrincipal">
+      <img src="logo_ferreweb.png" alt="Logo FerreWeb" width="200" />
+      <span class="brand-copy">Catalogo y compras de ferreteria en un solo lugar</span>
+    </a>
+
+    <button
+      class="navbar-toggler nav-toggle"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav nav-links me-auto mb-3 mb-xl-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" routerLink="/paginaPrincipal">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" routerLink="/c-h-manuales">
+            Herramientas manuales
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" routerLink="/c-h-electricas">
+            Herramientas electricas
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" routerLink="/c-h-fijacion">Tornilleria</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" routerLink="/c-h-materiales">
+            Materiales de construccion
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" routerLink="/sucursales">Sucursales</a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <form class="search-form" (ngSubmit)="buscar()">
+          <input
+            class="form-control search-input"
+            type="search"
+            placeholder="Buscar herramienta, marca o categoria"
+            [(ngModel)]="termino"
+            name="termino"
+          />
+          <button class="btn search-button" type="submit">Buscar</button>
+        </form>
+
+        <div *ngIf="!rol">
+          <a class="btn-inicio-sesion" routerLink="/acceso">Iniciar sesion</a>
+        </div>
+
+        <div *ngIf="rol === 'cliente'" class="dropdown">
+          <button
+            class="btn-inicio-sesion dropdown-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Hola {{ nombreUsuario }}
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end nav-dropdown">
+            <li>
+              <a class="dropdown-item" routerLink="/cuenta-usuario">Mi cuenta</a>
+            </li>
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+              <a class="dropdown-item" routerLink="/mis-pedidos">Mis pedidos</a>
+            </li>
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+              <a class="dropdown-item" routerLink="/mis-direcciones">Mis direcciones</a>
+            </li>
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+              <button class="dropdown-item" (click)="logout()">Cerrar sesion</button>
+            </li>
+          </ul>
+        </div>
+
+        <a class="nav-link active carrito" aria-current="page" routerLink="/carritoCompras">
+          <span class="carrito-icono-wrap">
+            <img src="carrito_xd.png" alt="Carrito" />
+            @if (cantidadCarrito > 0) {
+              <span class="carrito-badge">{{ cantidadCarrito }}</span>
+            }
+          </span>
+          <span>Carrito</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>

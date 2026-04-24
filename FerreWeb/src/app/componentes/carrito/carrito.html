@@ -1,0 +1,113 @@
+<section class="cart-shell">
+  <div class="cart-header">
+    <div>
+      <span class="cart-kicker">Resumen de compra</span>
+      <h1>Tu carrito</h1>
+      <p>Revisa cantidades, ajusta productos y finaliza la compra cuando todo este listo.</p>
+    </div>
+
+    <div class="cart-summary-card">
+      <span class="summary-label">Total estimado</span>
+      <strong>{{ calcularTotal() | currency: 'MXN' }}</strong>
+      <button
+        class="btn cart-checkout-button"
+        (click)="finalizarCompra()"
+        [disabled]="!productosCarrito.length || procesandoPago"
+      >
+        {{ procesandoPago ? 'Redirigiendo a Stripe...' : 'Finalizar compra' }}
+      </button>
+    </div>
+  </div>
+
+  @if (errorPago) {
+    <div class="alert alert-danger mt-3" role="alert">
+      {{ errorPago }}
+    </div>
+  }
+
+  @if (productosCarrito.length) {
+    <div class="cart-grid">
+      <div class="cart-list">
+        @for (
+          item of productosCarrito;
+          track item.idProducto ?? item.id ?? $index;
+          let i = $index
+        ) {
+          <article class="cart-item-card">
+            <div class="col-md-5 text-center">
+              <img
+                [src]="
+                  item.imagen
+                    ? 'http://localhost:8080/api/productos/imagen/' + item.imagen
+                    : 'assets/default.png'
+                "
+                alt="Producto"
+                class="card-img-top"
+              />
+            </div>
+
+            <div class="cart-item-copy">
+              <div class="cart-item-top">
+                <div>
+                  <h2>{{ item.nombre }}</h2>
+                  <p>{{ item.descripcion }}</p>
+                </div>
+                <strong>{{ item.precio * item.cantidad | currency: 'MXN' }}</strong>
+              </div>
+
+              <div class="cart-item-bottom">
+                <div class="cart-unit-price">
+                  <span>Precio unitario</span>
+                  <strong>{{ item.precio | currency: 'MXN' }}</strong>
+                </div>
+
+                <div class="cart-quantity-group">
+                  <label for="cantidad-{{ i }}">Cantidad</label>
+                  <input
+                    id="cantidad-{{ i }}"
+                    type="number"
+                    class="form-control cantidad-input"
+                    [(ngModel)]="item.cantidad"
+                    (ngModelChange)="actualizarCantidad(i, item.cantidad)"
+                    min="1"
+                  />
+                </div>
+
+                <button class="btn btn-outline-danger btn-sm" (click)="eliminarProducto(i)">
+                  Quitar
+                </button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+
+      <aside class="cart-aside">
+        <h2>Resumen</h2>
+        <div class="cart-meta">
+          <span>Productos</span>
+          <strong>{{ productosCarrito.length }}</strong>
+        </div>
+        <div class="cart-meta">
+          <span>Total</span>
+          <strong>{{ calcularTotal() | currency: 'MXN' }}</strong>
+        </div>
+        <button
+          class="btn cart-checkout-button"
+          (click)="finalizarCompra()"
+          [disabled]="!productosCarrito.length || procesandoPago"
+        >
+          {{ procesandoPago ? 'Redirigiendo a Stripe...' : 'Finalizar compra' }}
+        </button>
+      </aside>
+    </div>
+  }
+
+  @if (!productosCarrito.length) {
+    <div class="cart-empty">
+      <h2>Tu carrito esta vacio</h2>
+      <p>Explora el catalogo y agrega productos para continuar con tu compra.</p>
+      <a class="btn cart-continue-button" routerLink="/paginaPrincipal">Ver catalogo</a>
+    </div>
+  }
+</section>

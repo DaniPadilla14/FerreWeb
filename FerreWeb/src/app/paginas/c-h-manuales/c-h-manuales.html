@@ -1,0 +1,46 @@
+<section class="home-shell">
+
+  <div class="section-heading">
+    <div>
+      <span class="section-kicker">Selección</span>
+      <h2>Herramientas Manuales</h2>
+    </div>
+  </div>
+
+  <div class="product-grid">
+    @for (producto of herramientasManuales; track producto.idProducto) {
+      <article class="product-card"> 
+        <div class="product-image-wrap">
+
+                <img 
+        [src]="producto.imagen 
+        ? producto.imagen 
+        : 'assets/default.png'"
+        alt="Producto" 
+        class="card-img-top" 
+        >
+        </div>
+
+        <div class="card-body">
+          <span class="product-badge">Disponible</span>
+
+          <h5 class="card-title">
+            {{ producto.nombre }}
+          </h5>
+
+          <p class="card-text text-justify">
+            {{ producto.descripcion }}
+          </p>
+
+          <div class="product-footer">
+            <p class="card-text product-price">Precio ${{ producto.precio }}.00</p>
+
+            <a class="btn product-button" [routerLink]="['/detalle-producto', producto.idProducto]">
+              Ver mas
+            </a>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>

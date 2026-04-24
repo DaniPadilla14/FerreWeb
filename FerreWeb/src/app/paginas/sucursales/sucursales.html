@@ -1,0 +1,88 @@
+<section class="sucursales-shell">
+  <div class="sucursales-hero">
+    <span class="hero-kicker">Sucursales</span>
+    <h1>Encuentra la tienda FerreWeb mas cercana.</h1>
+    <p>
+      Consulta ubicacion, horario y telefono de nuestras 3 sucursales principales desde una sola vista.
+    </p>
+
+    <div class="hero-actions">
+      <button class="ubicacion-button" type="button" (click)="obtenerMiUbicacion()" [disabled]="obteniendoUbicacion">
+        {{ obteniendoUbicacion ? 'Obteniendo ubicacion...' : 'Usar mi ubicacion' }}
+      </button>
+      <span class="hero-helper">Activa la ubicacion del navegador para encontrar la sucursal mas cercana.</span>
+    </div>
+  </div>
+
+  @if (errorUbicacion) {
+    <div class="ubicacion-alert error">
+      {{ errorUbicacion }}
+    </div>
+  }
+
+  @if (ubicacionActual) {
+    <section class="ubicacion-panel">
+      <div class="ubicacion-copy">
+        <span class="section-kicker">Tu ubicacion actual</span>
+        <h2>Ya ubicamos tu zona</h2>
+        <p>
+          Latitud {{ ubicacionActual.latitud }} · Longitud {{ ubicacionActual.longitud }} · Precision aproximada de
+          {{ ubicacionActual.precision | number: '1.0-0' }} metros.
+        </p>
+
+        @if (sucursalMasCercana) {
+          <div class="ubicacion-highlight">
+            <strong>Sucursal sugerida</strong>
+            <span>{{ sucursalMasCercana.nombre }} a {{ sucursalMasCercana.distanciaKm }} km</span>
+          </div>
+        }
+      </div>
+
+      <div class="ubicacion-mapa-wrap">
+        <iframe
+          title="Mapa de tu ubicacion"
+          width="100%"
+          height="100%"
+          loading="lazy"
+          [src]="mapaUsuarioUrl">
+        </iframe>
+      </div>
+    </section>
+  }
+
+  <div class="sucursales-grid">
+    @for (sucursal of sucursales; track sucursal.nombre) {
+      <article class="sucursal-card" [class.destacada]="sucursalMasCercana?.nombre === sucursal.nombre">
+        <div class="sucursal-header">
+          <div>
+            <h2>{{ sucursal.nombre }}</h2>
+            <p>{{ sucursal.direccion }}</p>
+          </div>
+          <span class="sucursal-badge">{{ sucursal.markerLabel }}</span>
+        </div>
+
+        <div class="mapa-wrap">
+          <iframe
+            title="Mapa de sucursal"
+            width="100%"
+            height="100%"
+            loading="lazy"
+            [src]="sucursal.mapaUrl">
+          </iframe>
+        </div>
+
+        <div class="sucursal-info">
+          <p><strong>Horario:</strong> {{ sucursal.horario }}</p>
+          <p><strong>Telefono:</strong> {{ sucursal.telefono }}</p>
+          @if (sucursal.distanciaKm !== undefined) {
+            <p><strong>Distancia estimada:</strong> {{ sucursal.distanciaKm }} km</p>
+          }
+        </div>
+
+        <a class="ruta-link" [href]="obtenerRutaUrl(sucursal)" target="_blank" rel="noopener noreferrer">
+          Ver ruta en Google Maps
+        </a>
+      </article>
+    }
+  </div>
+</section>
